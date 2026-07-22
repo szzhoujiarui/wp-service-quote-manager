@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+vendor/
+node_modules/
+.phpunit.result.cache
+.phpcs-cache
+dist/
+artifacts/
+wp-content/uploads/
