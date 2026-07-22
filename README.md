@@ -1,10 +1,10 @@
 # WP Service Quote Manager
 
+**[中文版本](README_CN.md)**
+
 A WordPress plugin for managing service quote requests with secure form submission, admin workflow, and webhook delivery.
 
 ![WP Service Quote Manager](screenshots/01-demo-full-page.png)
-
-**[中文版本](README_CN.md)**
 
 ## Features
 

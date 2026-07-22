@@ -1,10 +1,10 @@
 # WP 服务报价管理器
 
+**[English Version](README.md)**
+
 一个 WordPress 插件，用于管理服务报价请求，支持安全表单提交、管理工作流和 Webhook 投递。
 
 ![WP 服务报价管理器](screenshots/01-demo-full-page.png)
-
-**[English Version](README.md)**
 
 ## 功能特性
 
