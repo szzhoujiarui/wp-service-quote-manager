@@ -240,7 +240,7 @@ Triggered when a new quote request is submitted.
 
 ## License
 
-GPL-2.0-or-later
+GPL-2.0 (see [LICENSE](LICENSE) file)
 
 ## Author
 
