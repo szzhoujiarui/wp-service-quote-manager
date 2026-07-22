@@ -8,3 +8,30 @@ node_modules/
 dist/
 artifacts/
 wp-content/uploads/
+
+# Test files
+test-basic.php
+test-wordpress.php
+test.js
+take-screenshots.js
+
+# Docker
+docker-compose.yml
+docker/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary files
+tmp/
+temp/

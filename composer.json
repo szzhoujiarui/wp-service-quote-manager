@@ -1,0 +1,38 @@
+{
+  "name": "szzhoujiarui/wp-service-quote-manager",
+  "description": "WordPress plugin for managing service quote requests",
+  "type": "wordpress-plugin",
+  "require": {
+    "php": ">=8.2",
+    "psr/container": "^2.0"
+  },
+  "require-dev": {
+    "phpcompatibility/phpcompatibility-wp": "^2.1",
+    "phpunit/phpunit": "^10.0",
+    "squizlabs/php_codesniffer": "^3.13",
+    "wp-coding-standards/wpcs": "^3.4",
+    "yoast/phpunit-polyfills": "^2.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "SZZhouJiarui\\ServiceQuoteManager\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "SZZhouJiarui\\ServiceQuoteManager\\Tests\\": "tests/"
+    }
+  },
+  "config": {
+    "allow-plugins": {
+      "composer/installers": true,
+      "dealerdirect/phpcodesniffer-composer-installer": true
+    },
+    "sort-packages": true
+  },
+  "scripts": {
+    "test": "phpunit",
+    "test:unit": "phpunit --testsuite unit",
+    "test:integration": "phpunit --testsuite integration"
+  }
+}

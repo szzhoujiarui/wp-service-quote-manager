@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WP Service Quote Manager - Portfolio Demo</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        /* Header */
+        header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 80px 0; text-align: center; }
+        header h1 { font-size: 3rem; margin-bottom: 20px; }
+        header p { font-size: 1.2rem; opacity: 0.9; max-width: 600px; margin: 0 auto; }
+        .badge { display: inline-block; background: rgba(255,255,255,0.2); padding: 8px 16px; border-radius: 20px; margin-top: 20px; font-size: 0.9rem; }
+        
+        /* Features */
+        .features { padding: 80px 0; background: #f8f9fa; }
+        .features h2 { text-align: center; font-size: 2rem; margin-bottom: 50px; }
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .feature-card { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .feature-card h3 { color: #667eea; margin-bottom: 15px; font-size: 1.3rem; }
+        .feature-card p { color: #666; }
+        .feature-icon { font-size: 2.5rem; margin-bottom: 15px; }
+        
+        /* Architecture */
+        .architecture { padding: 80px 0; }
+        .architecture h2 { text-align: center; font-size: 2rem; margin-bottom: 30px; }
+        .arch-diagram { background: #f8f9fa; padding: 40px; border-radius: 10px; font-family: monospace; font-size: 0.9rem; overflow-x: auto; white-space: pre; line-height: 1.4; }
+        
+        /* Demo */
+        .demo { padding: 80px 0; background: #f8f9fa; }
+        .demo h2 { text-align: center; font-size: 2rem; margin-bottom: 30px; }
+        .demo-container { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+        .demo-form { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .demo-form h3 { margin-bottom: 20px; color: #667eea; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 600; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem; }
+        .form-group textarea { height: 100px; }
+        .btn { background: #667eea; color: white; padding: 12px 24px; border: none; border-radius: 5px; font-size: 1rem; cursor: pointer; width: 100%; }
+        .btn:hover { background: #5a6fd6; }
+        .demo-preview { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .demo-preview h3 { margin-bottom: 20px; color: #764ba2; }
+        .status-badge { display: inline-block; padding: 4px 12px; border-radius: 12px; font-size: 0.8rem; font-weight: 600; }
+        .status-new { background: #e3f2fd; color: #1976d2; }
+        .status-contacted { background: #fff3e0; color: #f57c00; }
+        .status-qualified { background: #e8f5e9; color: #388e3c; }
+        
+        /* Tech Stack */
+        .tech-stack { padding: 80px 0; }
+        .tech-stack h2 { text-align: center; font-size: 2rem; margin-bottom: 50px; }
+        .tech-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; text-align: center; }
+        .tech-item { padding: 20px; }
+        .tech-item .tech-icon { font-size: 3rem; margin-bottom: 10px; }
+        .tech-item p { font-weight: 600; }
+        
+        /* Stats */
+        .stats { padding: 60px 0; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; text-align: center; }
+        .stat-item h3 { font-size: 2.5rem; margin-bottom: 10px; }
+        .stat-item p { opacity: 0.9; }
+        
+        /* Code */
+        .code-section { padding: 80px 0; background: #1e1e1e; color: #d4d4d4; }
+        .code-section h2 { text-align: center; font-size: 2rem; margin-bottom: 30px; color: white; }
+        .code-block { background: #2d2d2d; padding: 20px; border-radius: 8px; overflow-x: auto; font-family: 'Courier New', monospace; font-size: 0.9rem; line-height: 1.5; }
+        .code-comment { color: #6a9955; }
+        .code-keyword { color: #569cd6; }
+        .code-string { color: #ce9178; }
+        .code-function { color: #dcdcaa; }
+        
+        /* Footer */
+        footer { background: #333; color: white; padding: 40px 0; text-align: center; }
+        footer a { color: #667eea; text-decoration: none; }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2rem; }
+            .demo-container { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>WP Service Quote Manager</h1>
+            <p>A professional WordPress plugin for managing service quote requests with secure form submission, admin workflow, and webhook delivery.</p>
+            <div class="badge">WordPress Plugin • PHP 8.2+ • Portfolio Demo</div>
+        </div>
+    </header>
+    
+    <section class="features">
+        <div class="container">
+            <h2>Key Features</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📝</div>
+                    <h3>Public Quote Form</h3>
+                    <p>Shortcode-based form with validation, rate limiting, and CSRF protection. Supports multiple service types and budget ranges.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚙️</div>
+                    <h3>Admin Workflow</h3>
+                    <p>Complete request management with status transitions (new → contacted → qualified → closed), internal notes, and filtering.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>CSV Export</h3>
+                    <p>Export filtered requests with formula injection prevention. Supports UTF-8 encoding and proper column ordering.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔔</div>
+                    <h3>Webhook Delivery</h3>
+                    <p>Signed webhooks with HMAC-SHA256. Automatic retries with exponential backoff (1, 5, 30 minutes).</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Security First</h3>
+                    <p>Nonce verification, input sanitization, capability checks, and rate limiting. Follows WordPress security best practices.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🧪</div>
+                    <h3>Well Tested</h3>
+                    <p>31 unit tests with 85 assertions. Domain-driven design with clear separation of concerns.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="architecture">
+        <div class="container">
+            <h2>Architecture</h2>
+            <div class="arch-diagram">
+┌─────────────────────────────────────────────────────────────┐
+│                    WordPress Hooks                          │
+└─────────────────────┬───────────────────────────────────────┘
+                      │
+┌─────────────────────▼───────────────────────────────────────┐
+│                    Plugin Container                         │
+├─────────────────────────────────────────────────────────────┤
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐      │
+│  │ Form         │  │ Admin        │  │ CSV          │      │
+│  │ Controller   │  │ Controller   │  │ Controller   │      │
+│  └──────┬───────┘  └──────┬───────┘  └──────┬───────┘      │
+│         │                 │                 │               │
+│  ┌──────▼─────────────────▼─────────────────▼───────┐      │
+│  │              Request Service                     │      │
+│  │  - Validation  - Transitions  - Webhook Trigger  │      │
+│  └──────────────────────┬───────────────────────────┘      │
+│                         │                                   │
+│  ┌──────────────────────▼───────────────────────────┐      │
+│  │              Domain Models                        │      │
+│  │  - Request  - SubmissionToken  - DeliveryJob     │      │
+│  └──────────────────────────────────────────────────┘      │
+└─────────────────────────────────────────────────────────────┘
+                      │
+┌─────────────────────▼───────────────────────────────────────┐
+│                    Webhook Delivery                         │
+│  - WebhookSigner (HMAC-SHA256)                             │
+│  - DeliveryWorker (Cron-based)                             │
+│  - Retry Logic (1, 5, 30 minutes)                          │
+└─────────────────────────────────────────────────────────────┘</div>
+        </div>
+    </section>
+    
+    <section class="demo">
+        <div class="container">
+            <h2>Interactive Demo</h2>
+            <div class="demo-container">
+                <div class="demo-form">
+                    <h3>Quote Request Form</h3>
+                    <form id="quoteForm">
+                        <div class="form-group">
+                            <label>Name *</label>
+                            <input type="text" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email *</label>
+                            <input type="email" placeholder="john@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Company</label>
+                            <input type="text" placeholder="Company Name">
+                        </div>
+                        <div class="form-group">
+                            <label>Service Type *</label>
+                            <select required>
+                                <option value="">Select a service</option>
+                                <option value="consultation">Consultation</option>
+                                <option value="web_development">Web Development</option>
+                                <option value="automation_integration">Automation Integration</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Budget Range</label>
+                            <select>
+                                <option value="">Select budget range</option>
+                                <option value="under-1000">Under $1,000</option>
+                                <option value="1000-4999">$1,000 - $4,999</option>
+                                <option value="5000-plus">$5,000+</option>
+                                <option value="unsure">Unsure</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Message *</label>
+                            <textarea placeholder="Describe your project..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Submit Request</button>
+                    </form>
+                </div>
+                <div class="demo-preview">
+                    <h3>Admin Preview</h3>
+                    <div style="margin-bottom: 20px; padding: 15px; background: #f8f9fa; border-radius: 5px;">
+                        <strong>Request #SQM-8A3F2B1C</strong>
+                        <span class="status-badge status-new" style="float: right;">New</span>
+                        <p style="margin-top: 10px; color: #666; font-size: 0.9rem;">2 minutes ago</p>
+                    </div>
+                    <div style="margin-bottom: 20px; padding: 15px; background: #f8f9fa; border-radius: 5px;">
+                        <strong>Request #SQM-5D7E9F0A</strong>
+                        <span class="status-badge status-contacted" style="float: right;">Contacted</span>
+                        <p style="margin-top: 10px; color: #666; font-size: 0.9rem;">1 hour ago</p>
+                    </div>
+                    <div style="margin-bottom: 20px; padding: 15px; background: #f8f9fa; border-radius: 5px;">
+                        <strong>Request #SQM-2C4B6D8E</strong>
+                        <span class="status-badge status-qualified" style="float: right;">Qualified</span>
+                        <p style="margin-top: 10px; color: #666; font-size: 0.9rem;">3 hours ago</p>
+                    </div>
+                    <div style="padding: 15px; background: #e8f5e9; border-radius: 5px; text-align: center;">
+                        <strong style="color: #388e3c;">Export CSV</strong>
+                        <p style="color: #666; font-size: 0.9rem; margin-top: 5px;">Download filtered requests</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>31</h3>
+                    <p>Unit Tests</p>
+                </div>
+                <div class="stat-item">
+                    <h3>85</h3>
+                    <p>Assertions</p>
+                </div>
+                <div class="stat-item">
+                    <h3>16</h3>
+                    <p>PHP Classes</p>
+                </div>
+                <div class="stat-item">
+                    <h3>9/9</h3>
+                    <p>Scenarios Pass</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="tech-stack">
+        <div class="container">
+            <h2>Tech Stack</h2>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <div class="tech-icon">🐘</div>
+                    <p>PHP 8.2+</p>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">🏗️</div>
+                    <p>WordPress 6.8</p>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">📦</div>
+                    <p>Composer</p>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">🧪</div>
+                    <p>PHPUnit 10</p>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">📏</div>
+                    <p>PHPCS</p>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">🐳</div>
+                    <p>Docker</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="code-section">
+        <div class="container">
+            <h2>Quick Start</h2>
+            <div class="code-block">
+<span class="code-comment"># Install dependencies</span>
+<span class="code-function">composer</span> install
+
+<span class="code-comment"># Activate the plugin in WordPress</span>
+<span class="code-comment"># Go to Plugins → Installed Plugins → Activate</span>
+
+<span class="code-comment"># Add the shortcode to any page</span>
+[<span class="code-keyword">service_quote_form</span>]
+
+<span class="code-comment"># Configure services in Settings</span>
+<span class="code-comment"># Quote Manager → Settings</span>
+
+<span class="code-comment"># Run tests</span>
+<span class="code-function">composer</span> test
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <p>WP Service Quote Manager - Portfolio Demo by <a href="https://gitee.com/szzhoujiarui">szzhoujiarui</a></p>
+            <p style="margin-top: 10px; opacity: 0.7;">Built with WordPress, PHP, and modern development practices</p>
+        </div>
+    </footer>
+    
+    <script>
+        document.getElementById('quoteForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Quote request submitted successfully!\n\nReference: SQM-' + Math.random().toString(36).substr(2, 8).toUpperCase());
+            this.reset();
+        });
+    </script>
+</body>
+</html>
